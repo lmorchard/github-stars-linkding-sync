@@ -6,7 +6,7 @@ Built to run alongside other homelab bookmark sync CLIs (such as `printables-lin
 
 ---
 
-## Why this exists (and why avoid `linkding-ai-sync`)
+## Features & Design Principles
 
 1. **True Historical Backdating (`starred_at`)**:
    By querying GitHub with `Accept: application/vnd.github.star+json`, this tool extracts the actual timestamp when you starred each repository (`starred_at`). Both the Netscape HTML importer and API creator preserve this date (`date_added`), preventing your Linkding chronological stream from collapsing years of stars into a single moment.
@@ -15,10 +15,10 @@ Built to run alongside other homelab bookmark sync CLIs (such as `printables-lin
    - **`apply` (Incremental steady-state sync)**: Intended for hourly/daily cron. Scans recent stars, performs check queries, and adds new stars with a safety tripwire (`--max-creates 25`).
 3. **Additive-Only Tagging**:
    Tags are merged additively (`existing | desired`). It derives `github`, `github-star`, the repository language, and repository topics, but **never removes** tags you hand-curated in Linkding.
-4. **Protects Syndication Streams**:
-   Bookmarks default to `shared=False` so batch imports never trigger feed syndication storms (e.g., `feed-to-mastodon`).
-5. **Zero AI Overhead**:
-   Uses standard library Python (`urllib.request`). No heavy dependencies, no external LLM billing, and no unwanted verbose hallucinated notes.
+4. **Configurable Syndication Flags**:
+   Supports explicit `--shared` and `--unread` flags (and environment variables) so you control whether bookmarks enter public feeds or unread triage queues.
+5. **Lightweight & Self-Contained**:
+   Built with Python standard library modules (`urllib.request`). No heavy framework dependencies or external API overhead.
 
 ---
 
